@@ -1,0 +1,18 @@
+---There is a memory overhead issue with bulk collect clause because when we fetch or retrieve a large number of records using bulk collect clause, our program starts consuming a lot of memory in order to be fast and efficient. That degrades the performance of the database. This means that our query may be performing well but our database may not. we can't have a well optimized query by compromising the performance our entire database. this problem of memory exhaustion can easily be overcome if we control and constraint the amount of data fetched using the bulk collect.
+SET SERVEROUTPUT ON;
+DECLARE
+    CURSOR exp_cur IS
+    SELECT first_name FROM employees;
+
+    TYPE nt_fname IS TABLE OF VARCHAR2(20);
+    fname nt_fname;
+BEGIN
+    OPEN exp_cur;
+    FETCH exp_cur BULK COLLECT INTO fname LIMIT 10;
+    FOR idx IN fname.FIRST..fname.LAST
+    LOOP
+        DBMS_OUTPUT.PUT_LINE(idx||' '||fname(idx));
+    END LOOP;
+    CLOSE exp_cur;
+END;
+/

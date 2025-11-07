@@ -1,0 +1,57 @@
+CREATE TABLE superheroes (
+    sh_name VARCHAR(20)
+);
+----
+
+SET SERVEROUTPUT ON
+CREATE OR REPLACE TRIGGER bi_superheroes
+BEFORE INSERT ON superheroes
+FOR EACH ROW
+ENABLE
+DECLARE
+    v_user varchar(20);
+
+BEGIN
+SELECT user into v_user FROM dual;
+    DBMS_OUTPUT.PUT_LINE('You just inserted a line Mr. ' ||v_user);
+END;
+/
+
+INSERT INTO superheroes VALUES ('Ironman');
+/
+
+CREATE OR REPLACE TRIGGER bu_superheroes
+BEFORE UPDATE ON superheroes
+FOR EACH ROW
+ENABLE
+DECLARE
+    v_user varchar(20);
+
+BEGIN
+SELECT user into v_user FROM dual;
+    DBMS_OUTPUT.PUT_LINE('You just updated a line Mr. ' ||v_user);
+END;
+/
+
+UPDATE superheroes SET = 'Superman' where sh_name='Ironman';
+/
+CREATE OR REPLACE TRIGGER tr_superheroes
+BEFORE INSERT OR DELETE OR UPDATE ON superheroes
+FOR EACH ROW
+ENABLE
+DECLARE
+    v_user varchar(20)
+BEGIN
+    SELECT user into v_user FROM dual;
+    IF INSERTING THEN
+        DBMS_OUTPUT.PUT_LINE('One row inserted by ' ||v_user);
+    ELSIF DELETING THEN
+    DBMS_OUTPUT.PUT_LINE('One row deleted a line Mr. ' ||v_user);
+    ELSIF UPDATING THEN
+    DBMS_OUTPUT.PUT_LINE('One row updated a line Mr. ' ||v_user);
+    END IF;
+END;
+/
+INSERT INTO superheroes VALUES ('Batman');
+UPDATE superheroes SET = 'Superman' where sh_name='Batman';
+DELETE FROM superheroes where sh_name='Batman';

@@ -1,0 +1,26 @@
+--If it is an associative array then it must be indexed by PLS_INTEGER OR BINARY_INTEGER
+SET SERVEROUTPUT ON;
+CREATE TABLE tut_79(
+    selected_data NUMBER(4)
+);
+DECLARE
+    TYPE My_NestedTable IS TABLE OF NUMBER;
+    source_col My_NestedTable := My_NestedTable(9,18,27,36,45,54,63,72,81,90);
+
+    TYPE My_Array IS TABLE OF PL_INTEGER INDEX BY PLS_INTEGER;
+    index_col My_Array;
+
+    tot_rec NUMBER(5);
+BEGIN
+    index_col (1) := 3;
+    index_col (5) := 7;
+    index_col (12) := 8;
+    index_col (28) := 10;
+
+    FORALL idx IN VALUES OF index_col;
+        INSERT INTO tut_79 VALUES (source_col(idx));
+        
+        SELECT COUNT(*) INTO tot_rec FROM tut_79;
+        DBMS_OUTPUT.PUT_LINE('Total records inserted is '||tot_rec);
+END;
+/

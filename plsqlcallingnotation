@@ -1,0 +1,34 @@
+---Positional calling notation.
+CREATE OR REPLACE PROCEDURE emp_sal(dep_id NUMBER, sal_raise NUMBER) --FORMAL PARAMS
+IS
+BEGIN
+    UPDATE employees SET salary = salary * sal_raise WHERE department_id = dep_id;
+    DBMS_OUTPUT.PUT_LINE('Salary has been updated successfully');
+END;
+/
+EXEC emp_sal (40, 200) ---ACTUAL PARAMS
+
+---Named calling notation
+CREATE OR REPLACE FUNCTION add_num
+(var_1 NUMBER, var_2 NUMBER DEFAULT 0, var_3 NUMBER) RETURN NUMBER
+IS
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('var_1 ->'|| var_1);
+    DBMS_OUTPUT.PUT_LINE('var_2 ->'|| var_2);
+    DBMS_OUTPUT.PUT_LINE('var_3 ->'|| var_3);
+    RETURN var_1 + var_2 + var_3;
+END;
+/
+SET SERVEROUTPUT ON;
+BEGIN
+    DBMS_OUTPUT.PUT_LINE(add_num(3,1,5));
+END;
+/
+SET SERVEROUTPUT ON
+DECLARE
+    var_result NUMBER;
+BEGIN
+    var_result := add_num(var_3=>5, var_1=>2);
+    DBMS_OUTPUT.PUT_LINE('Result '||var_result);
+END;
+/

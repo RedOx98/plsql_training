@@ -1,0 +1,17 @@
+SET SERVEROUTPUT ON;
+DECLARE
+    CURSOR cur_olahammed IS
+    SELECT first_name, salary FROM employees
+    WHERE employee_id > 200;
+
+    var_emp cur_olahammed%ROWTYPE;
+BEGIN
+    OPEN cur_olahammed;
+    LOOP
+        FETCH cur_olahammed INTO var_emp;
+        DBMS_OUTPUT.PUT_LINE(var_emp.salary|| ' ' || var_emp.salary);
+        EXIT WHEN cur_olahammed%NOTFOUND;
+    END LOOP;
+    CLOSE cur_olahammed;
+END;
+/

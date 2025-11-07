@@ -1,0 +1,13 @@
+SET SERVEROUTPUT ON;
+DECLARE
+    TYPE rv_dept IS RECORD(
+        fname VARCHAR2(20),
+        dname DEPARTMENTS.department_name%TYPE
+    );
+    var1 rv_dept;
+BEGIN
+    SELECT first_name, department_name INTO var1.fname, var1.dname FROM employees
+    JOIN departments USING (department_id) WHERE employee_id = 100;
+    DBMS_OUTPUT.PUT_LINE(var1.fname|| ' '|| var1.dname);
+END;
+/

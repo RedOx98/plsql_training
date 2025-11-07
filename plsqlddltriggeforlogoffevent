@@ -1,0 +1,53 @@
+DESC hr_evnt_audit;
+SELECT * FROM hr_evnt_audit;
+TRUNCATE TABLE hr_evnt_audit;
+----
+
+SET SERVEROUTPUT ON
+CREATE OR REPLACE TRIGGER hr_lgoff_audit
+BEFORE LOGOFF ON SCHEMA
+
+BEGIN
+    INSERT INTO hr_evnt_audit VALUES (
+        ora_sysevent,
+        NULL,
+        NULL,
+        sysdate,
+        TO_CHAR(sysdate, 'HH24:MI:SS')
+    )
+;
+    COMMIT;
+END;
+/
+---let's now execute a  operation
+SHOW USER;
+SELECT * FROM hr_evnt_audit;
+DISC;
+conn hr/hr;
+
+--Database level of trigger logoff would require higher privileges such as sys
+
+CREATE TABLE (
+    user_name VARCHAR(15),
+    event_type VARCHAR2(30),
+    logon_date DATE,
+    logon_time VARCHAR2(30),
+    logof_date DATE,
+    logof_time VARCHAR2(30)
+);
+/
+
+CREATE OR REPLACE TRIGGER hr_lgoff_audit
+BEFORE LOGOFF ON DATABASE
+BEGIN
+    INSERT INTO hr_evnt_audit VALUES(
+        user,
+        ora_sysevent,
+        NULL,
+        NULL,
+        SYSDATE,
+        TO_CHAR(sysdate, 'HH24:MI:SS')
+    );
+COMMIT;
+END;
+/

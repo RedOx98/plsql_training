@@ -1,0 +1,12 @@
+--If it is an associative array then it must be indexed by PLS_INTEGER OR BINARY_INTEGER
+SET SERVEROUTPUT ON;
+DECLARE
+    sql_qry VARCHAR(150);
+    emp_tot NUMBER(3);
+
+BEGIN
+    sql_qry := 'SELECT count(*) FROM employees';
+    EXECUTE IMMEDIATE sql_qry INTO emp_tot;
+    DBMS_OUTPUT.PUT_LINE('Total employees are: '||emp_tot);
+END
+/

@@ -1,0 +1,32 @@
+---Function for calculating the area of a circle.
+CREATE OR REPLACE FUNCTION circle_area (radius NUMBER)
+RETURN NUMBER IS
+
+
+pi CONSTANT NUMBER (7,3) := 3.141;
+area NUMBER(7,3);
+
+
+BEGIN
+    ---Area of a circle pi * r * r;
+    area := pi * (radius * radius);
+    RETURN area;
+END;
+/
+---print a value out using the function curcle_area
+SET SERVEROUTPUT ON;
+
+BEGIN
+    DBMS_OUTPUT.PUT_LINE(circle_area (25));
+END;
+
+---TO PRINT THE FUNCTIONS VALUE BY ASSIGNING THE FUNCTION TO A VARIABLE
+SET SERVEROUTPUT ON;
+DECLARE
+    vr_area NUMBER(7,3);
+BEGIN
+    vr_area := circle_area (25);
+    DBMS_OUTPUT.PUT_LINE(vr_area);
+END;
+/
+

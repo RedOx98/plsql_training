@@ -1,0 +1,19 @@
+SET SERVEROUTPUT ON;
+CREATE OR REPLACE TYPE dbObj_vry IS VARRAY (5) OF NUMBER;
+
+CREATE TABLE calendar(
+    day_name VARCHAR2(25),
+    day_date dbObj_vry
+);
+/
+INSERT INTO calendar (
+    day_name,
+    day_date
+) VALUES (
+    'Sunday',
+    dbObj_vry(7,14,21,28)
+);
+SELECT * FROM calendar;
+SELECT tab1.day_name,
+       vry.column_value
+FROM calendar tab1, TABLE (tab1.day_date) vry;

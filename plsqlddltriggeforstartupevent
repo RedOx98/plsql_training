@@ -1,0 +1,16 @@
+CREATE TABLE startup_audit(
+    event_type VARCHAR2(30),
+    event_date DATE,
+    event_time VARCHAR(15)
+);
+----
+CREATE OR REPLACE TRIGGER tr_startup_audit
+AFTER STARTUP ON DATABASE
+BEGIN
+    INSERT into startup_audit(
+        ora_sysevent,
+        sysdate,
+        TO_CHAR(sysdate, 'HH24:MI:SS')
+    )
+COMMIT;
+END;

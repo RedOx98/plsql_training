@@ -1,0 +1,23 @@
+DESC superheroes;
+CREATE superheroes_backup as SELECT * FROM superheroes where 1=2;
+/
+CREATE OR REPLACE trigger sh_backup
+BEFORE INSERT OR DELETE OR UPDATE ON superheroes
+FOR EACH ROW
+ENABLE
+BEGIN
+    IF INSERTING THEN
+        INSERT into superheroes_backup (sh_name) VALUES (:NEW.sh_name);
+    ELSIF DELETING THEN
+        DELETE FROM superheroes_backup (sh_name) WHERE sh_name= :Old.sh_name;
+    ELSIF UPDATING THEN
+        UPDATE superheroes_backup SET = :New.sh_name WHERE sh_name = :Old.sh_name;
+    END IF;
+END;
+/
+SELECT * FROM superheroes;
+SELECT * FROM superheroes_backup;
+INSERT INTO superheroes VALUES ('Batman');
+INSERT INTO superheroes VALUES ('Superman');
+UPDATE superheroes SET='Ironman' where sh_name = 'Batman';
+DELETE FROM superheroes WHERE sh_name = 'Superman';

@@ -1,0 +1,37 @@
+DESC STUDENTS
+
+NAME Null Type
+-----------------
+STU_ID    NUMBER(2)
+FIRST_NAME VARCHAR(8)
+
+SELECT * FROM STUDENTS;
+   STU_ID FIRST_NA
+   --------------------
+
+      1 clark
+      2 Tony
+
+
+---------we then go ahead to declare the variable as a reference of a column on the students table
+SET SERVEROUTPUT ON
+DECLARE
+    v_fname students.first_name%TYPE; --anchored variable decalaration
+
+BEGIN
+    select first_name into v_fname from students
+    WHERE stu_id=1;
+    DBMS_OUTPUT.PUT_LINE(v_fname ||'Has Salary'||v_salary);
+END;
+/
+SET SERVEROUTPUT ON
+DECLARE
+    v_fname varchar2(8); --normal variable decalaration
+
+BEGIN
+    select first_name into v_fname from students
+    WHERE stu_id=1;
+    DBMS_OUTPUT.PUT_LINE(v_fname ||'Has Salary'||v_salary);
+END;
+
+----if anything changes in the datatype of the column definition, the anchored helps your variable stay updated while normal variable may lead to your code not working eventually

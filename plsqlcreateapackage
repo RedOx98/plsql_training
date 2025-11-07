@@ -1,0 +1,30 @@
+CREATE OR REPLACE PACKAGE pkg_olahammed IS
+    FUNCTION prnt_strng RETURN VARCHAR2;
+    PROCEDURE proc_superhero (f_name VARCHAR2, l_name VARCHAR2);
+END pkg_olahammed;
+/
+
+CREATE OR REPLACE PACKAGE pkg_olahammed IS
+---Function Implementation
+    FUNCTION prnt_strng RETURN VARCHAR2 IS
+        BEGIN
+            RETURN 'Olahammed.com';
+        END prnt_strng;
+
+-- Procedure Implementation
+    PROCEDURE proc_superhero ('olaide', 'Hammed')
+        BEGIN
+            INSERT INTO new_superheroes (f_name, l_name) VALUES (f_name, l_name);
+        END;
+END pkg_olahammed;
+/
+SET SERVEROUTPUT ON;
+BEGIN
+    DBMS_OUTPUT.PUT_LINE(pkg_olahammed.prnt_strng);
+END;
+/
+SELECT * FROM new_superheroes;
+
+BEGIN 
+    pkg_olahammed.proc_superhero('BLack', 'Panther');
+END;

@@ -1,0 +1,36 @@
+SET SERVEROUTPUT ON;
+DECLARE
+    TYPE books IS TABLE OF NUMBER
+    INDEX BY VARCHAR2(20);
+
+    isbn books;
+
+BEGIN
+    isbn('Oracle Database') := 1234;
+    isbn('My SQL') := 9876;
+    -- You can update the associative arrayby overriding with the same key value like below
+    isbn('My SQL') := 1022;
+    --wanna view a value from the database? see below
+    DBMS_OUTPUT.PUT_LINE('Value'|| isbn('Oracle Database'));
+END;
+/
+--To view all the varaibles in the collection we loop
+SET SERVEROUTPUT ON;
+DECLARE
+    TYPE books IS TABLE OF NUMBER
+    INDEX BY VARCHAR2(20);
+
+    isbn books;
+    flag VARCHAR2(20);
+BEGIN
+    isbn('Oracle Database') := 1234;
+    isbn('My SQL') := 9876;
+    -- You can update the associative arrayby overriding with the same key value like below
+    isbn('My SQL') := 1022;
+    flag := isbn.FIRST;
+    WHILE flag IS NOT NULL 
+    LOOP
+        DBMS_OUTPUT.PUT_LINE('Key --> '||flag||'Value --> '|| isbn(flag));
+        flag := isbn.NEXT(flag);
+    END LOOP;
+END;

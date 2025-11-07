@@ -1,0 +1,29 @@
+--TABLE 1
+CREATE TABLE trainer (
+    full_name VARCHAR2(20)
+);
+--TABLE 2
+CREATE TABLE subjects (
+    subject_name VARCHAR2(20)
+);
+--INSERT VALUES INTO THE TABLES
+INSERT INTO trainer VALUES ('olahammed');
+INSERT INTO subject VALUES ('oracle');
+
+----LETS CREATE OUR VIEWS
+CREATE VIEW vw_olahammed AS 
+SELECT fullname, subject_name FROM trainer, subjects;
+---LETS TEST IF WE CAN ADD A NEW ROW TO A VIEW
+INSERT INTO vw_olahammed values ('Olaide', 'JAVA'); --- THE RESULT SHOWS IT"S NON UPDATABLE
+---NOW WE USE THE INSTEAD OF TRIGGER
+CREATE OR REPLACE TRIGGER tr_io_insert
+INSTEAD OF INSERT ON vw_olahammed
+FOR EACH ROW
+    BEGIN
+        INSERT INTO trainer (full_name) VALUES (:New.full_name);
+        INSERT INTO subject (subject_name) VALUES (:New.subject_name);
+    END;
+/
+--LETS CHECK the trainer table
+SELECT * FROM trainer;
+SELECT * FROM subjects;

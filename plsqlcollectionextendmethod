@@ -1,0 +1,35 @@
+SET SERVEROUTPUT ON;
+DECLARE
+    TYPE my_nested_table IS TABLE OF NUMBER;
+    nt_obj my_nested_table := my_nested_table();
+BEGIN
+    nt_obj.EXTEND;
+    nt_obj := 10;
+    DBMS_OUTPUT.PUT_LINE('Data at index 1 is '||nt_obj(1));
+END;
+/
+-- we can use use .extend with one argument. in the case beloww we can append up to max 3 values to the collection
+DECLARE
+    TYPE my_nested_table IS TABLE OF NUMBER;
+    nt_obj my_nested_table := my_nested_table();
+BEGIN
+    nt_obj.EXTEND(3);
+    nt_obj(1) := 10;
+    nt_obj(2) := 20;
+    nt_obj(3) := 30;
+    DBMS_OUTPUT.PUT_LINE('Data at index 1 is '||nt_obj(1));
+    DBMS_OUTPUT.PUT_LINE('Data at index 2 is '||nt_obj(2));
+    DBMS_OUTPUT.PUT_LINE('Data at index 3 is '||nt_obj(3));
+END;
+/
+-- we can use the extend with 2 arguments.
+DECLARE
+    TYPE my_nested_table IS TABLE OF NUMBER;
+    nt_obj my_nested_table := my_nested_table();
+BEGIN
+    nt_obj.EXTEND;
+    nt_obj := 28;
+    DBMS_OUTPUT.PUT_LINE('Data at index 1 is '||nt_obj(1));
+    nt_obj.EXTEND(5, 1); --value assigned to index 1 which is 28 will be assigned to five elements in the collection.
+    DBMS_OUTPUT.PUT_LINE('Data at index 4 is '||nt_obj(4));
+END;

@@ -1,0 +1,41 @@
+SET SERVEROUTPUT ON;
+CREATE TABLE tut_78(
+    mul_tab NUMBER(5)
+);
+DECLARE
+    TYPE my_my_nested_table IS TABLE OF NUMBER;
+    var_nt my_my_nested_table := my_my_nested_table(9,18,27,36,45,54,63,72,81,90);
+BEGIN
+    var_nt.DELETE(3,6);
+    FOR i IN 1..var_nt.LAST
+    LOOP
+        IF var_nt.EXISTS(i) THEN
+            DBMS_OUTPUT.PUT_LINE(var_nt(i));
+        ELSE
+            DBMS_OUTPUT.PUT_LINE('There is no data in index '|| i);
+        END IF;
+    END LOOP;
+END;
+/
+DECLARE
+    TYPE my_nested_table IS TABLE OF NUMBER;
+    var_nt my_nested_table := my_my_nested_table(9,18,27,36,45,54,63,72,81,90);
+
+    tot_rec NUMBER(5);
+BEGIN
+    var_nt.DELETE(3,6);
+    FORALL idx in 1..var_nt.LAST
+    INSERT INTO tut_77(mul_tab) VALUES (var_nt(idx));
+END;
+/
+DECLARE
+    TYPE my_nested_table IS TABLE OF NUMBER;
+    var_nt my_nested_table := my_my_nested_table(9,18,27,36,45,54,63,72,81,90);
+BEGIN
+    var_nt.DELETE(3,6);
+    FORALL idx INDICES OF var_nt
+    INSERT INTO tut_77(mul_tab) VALUES (var_nt(idx));
+
+    SELECT count(*) tot_rec FROM tut_77;
+    DBMS_OUTPUT.PUT_LINE('Total records inserted are '||tot_rec);
+END;

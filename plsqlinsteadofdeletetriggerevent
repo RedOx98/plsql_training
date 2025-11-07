@@ -1,0 +1,14 @@
+DESC vw_olahammed
+---
+CREATE OR REPLACE TRIGGER io_update
+INSTEAD OF UPDATE ON vw_olahammed
+FOR EACH ROW
+BEGIN
+    DELETE FROM trainer
+    WHERE full_name = :Old.full_name;
+    DELETE FROM subjects
+    WHERE subject_name = :Old.subject_name;
+END;
+/
+--UPDATE THE view
+DELETE FROM vw_olahammed WHERE full_name = 'Tony Stark';

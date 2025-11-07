@@ -1,0 +1,24 @@
+---Function for calculating the area of a circle.
+CREATE OR REPLACE PROCEDURE emp_sal (dep_id NUMBER, sal_raise NUMBER) IS
+
+
+
+BEGIN
+    UPDATE employees SET SALARY = salary * sal_raise WHERE department_id = dep_id;
+END;
+/
+
+SET SERVEROUTPUT ON
+
+
+--To call your stored procedure you either call like this
+EXECUTE pr_olahammed;
+
+--or this
+EXEC pr_olahammed;
+
+/
+--ANOTHER WAY TO CALL YOUR PL/SQL BLOCK PROCEDURE IS
+BEGIN
+    pr_olahammed;
+END;

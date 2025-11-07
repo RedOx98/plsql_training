@@ -1,0 +1,28 @@
+---Function for calculating the area of a circle.
+CREATE OR REPLACE PROCEDURE pr_olahammed IS
+
+
+var_name VARCHAR2(20) := 'olahammed';
+var_web VARCHAR2(20) := 'olahammed.com';
+
+
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('Whats up internet. im'|| var_name || 'from' || var_web);
+    RETURN area;
+END pr_olahammed;
+/
+
+SET SERVEROUTPUT ON
+
+
+--To call your stored procedure you either call like this
+EXECUTE pr_olahammed;
+
+--or this
+EXEC pr_olahammed;
+
+/
+--ANOTHER WAY TO CALL YOUR PL/SQL BLOCK PROCEDURE IS
+BEGIN
+    pr_olahammed;
+END;

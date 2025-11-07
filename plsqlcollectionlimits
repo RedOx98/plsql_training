@@ -1,0 +1,23 @@
+SET SERVEROUTPUT ON;
+DECLARE
+    TYPE inBlock_vry IS VARRAY (5) OF NUMBER;
+    vry_obj inBlock_vry := inBlock_vry();
+BEGIN
+    -- Let's find out the total number of indexes in the above ARRAY.
+    vry_obj.EXTEND;
+    vry_obj(1) := 10;
+    DBMS_OUTPUT.PUT_LINE('Total indexes '||vry_obj.LIMIT);
+    DBMS_OUTPUT.PUT_LINE('Result of function COUNT '||vry_obj.COUNT);
+END;
+/
+SET SERVEROUTPUT ON;
+DECLARE
+    TYPE my_nested_table IS VARRAY (5) OF NUMBER;
+    vry_obj inBlock_vry := inBlock_vry();
+BEGIN
+    -- Let's find out the total number of indexes in the above ARRAY.
+    vry_obj.EXTEND;
+    vry_obj(1) := 10;
+    DBMS_OUTPUT.PUT_LINE('Total indexes '||vry_obj.LIMIT);
+    DBMS_OUTPUT.PUT_LINE('Result of function COUNT '||vry_obj.COUNT);
+END;

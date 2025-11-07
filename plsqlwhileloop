@@ -1,0 +1,41 @@
+---2nd way of executing bind variable
+SET SERVEROUTPUT ON
+DECLARE
+ v_counter NUMBER(8) := 1;
+ v_result NUMBER(8);
+BEGIN
+    WHILE v_counter <=10 LOOP
+    v_result := 19 * v_counter;
+    DBMS_OUTPUT.PUT_LINE(19|| ' x '||v_counter||' = '||v_result);
+    v_counter := v_counter + 1;
+    END LOOP;
+    DBMS_OUTPUT.PUT_LINE('Outside the Loop');
+END;
+/
+DECLARE
+    v_test BOOLEAN := TRUE;
+    v_counter NUMBER := 0;
+BEGIN
+    WHILE v_test LOOP
+    v_counter := v_counter + 1;
+    DBMS_OUTPUT.PUT_LINE(v_counter);
+    --Loop Termination Code
+    IF v_counter = 10 THEN
+    v_test := FALSE;
+    END IF;
+    END LOOP;
+    DBMS_OUTPUT.PUT_LINE('Outside the Loop');
+END;
+/
+---ASSIGNMENT
+DECLARE
+  v_test := TRUE;
+  v_counter := 0;
+BEGIN
+    WHILE v_counter < 19 LOOP
+    v_counter := v_counter + 1;
+    ---TERMINATION OF LOOP---
+    IF v_counter = 19 THEN
+        DBMS_OUTPUT.PUT_LINE('Number '|| v_counter);
+    END IF;
+END;

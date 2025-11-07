@@ -1,0 +1,22 @@
+---2nd way of executing bind variable
+SET SERVEROUTPUT ON
+DECLARE
+ v_num NUMBER(8) :=9;
+BEGIN
+    IF v_num < 10 THEN;
+    DBMS_OUTPUT.PUT_LINE('Inside the if block');
+    END IF;
+    DBMS_OUTPUT.PUT_LINE('Outside the if block');
+END;
+/
+
+
+DECLARE
+  v_website VARCHAR2(10):= 'HROlaide@unionbankng.com';
+  v_author VARCHAR2(30):= 'olahammed';
+BEGIN
+    IF v_website=  'HROlaide@unionbankng.com' AND v_author = 'olahammed' THEN
+    DBMS_OUTPUT.PUT_LINE('Everything is awesome');
+    END IF;
+    DBMS_OUTPUT.PUT_LINE('Just start packing and head home');
+    ;

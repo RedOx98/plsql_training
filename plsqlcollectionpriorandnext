@@ -1,0 +1,11 @@
+SET SERVEROUTPUT ON;
+DECLARE
+    TYPE my_nested_table IS TABLE OF NUMBER;
+    var_nt my_nested_table := my_nested_table(9,18,27,36,45,54,63,72,81,90);
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('Index before third index is '|| var_nt.PRIOR(3));
+    DBMS_OUTPUT.PUT_LINE('Value before third index value is '|| var_nt.PRIOR(var_nt.PRIOR(3)));
+    DBMS_OUTPUT.PUT_LINE('Index next third index is '|| var_nt.NEXT(3));
+    DBMS_OUTPUT.PUT_LINE('Value next after third index value is '|| var_nt.NEXT(var_nt.NEXT(3)));
+END;
+/

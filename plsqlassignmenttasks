@@ -1,0 +1,76 @@
+---Function for calculating the area of a circle.
+CREATE OR REPLACE PROCEDURE first_task IS
+
+
+var_name VARCHAR2(20) := 'olahammed';
+var_web VARCHAR2(20) := 'olahammed.com';
+
+
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('Whats up internet. im'|| var_name || 'from' || var_web);
+    RETURN area;
+END pr_olahammed;
+/
+
+----ASSIGNMENT ONE
+
+CREATE OR REPLACE FUNCTION first_task_function RETURN VARCHAR(15)
+IS
+BEGIN
+    EXECUTE first_task
+END;
+
+----ASSIGNMENT TWO
+---Function for calculating the third highest salary of an employee.
+CREATE OR REPLACE PROCEDURE emp_highest_sal (dep_id NUMBER, sal_raise NUMBER) IS
+v_employee_id VARCHAR2(20);
+v_fullname VARCHAR2(100);
+v_current_salary NUMBER;
+v_new_salary NUMBER;
+
+-- Exception handling
+    no_employees_found EXCEPTION;
+
+BEGIN
+    SELECT employee_id, full_name, salary INTO, v_employee_id, v_fullname, v_current_salary
+    FROM (
+        SELECT employee_id, full_name, salary,
+        ROW_NUMBER() OVER (ORDER BY salary DESC) as rn
+        FROM EMPLOYEE
+    )
+    --FOR HIGHEST SALARY EARNER
+    WHERE rn = 1;
+    ---FOR THIRD HIGHEST IT SHOULD BE WHERE rn = 3;
+
+    ---Calculate new salary
+    v_new_salary := v_current_salary + sal_raise;
+
+    ---UPDATE employees salary
+    UPDATE EMPLOYEE SET salary = v_new_salary
+    WHERE employee_id = v_employee_id;
+
+    -- Display results
+    DBMS_OUTPUT.PUT_LINE('Employee with Highest Salary in Department ' || dep_id || ' :');
+    DBMS_OUTPUT.PUT_LINE('Name ' || v_full_name);
+    DBMS_OUTPUT.PUT_LINE('Previous Salary ' || v_current_salary);
+    DBMS_OUTPUT.PUT_LINE('New Salary ' || v_new_salary);
+    DBMS_OUTPUT.PUT_LINE('Salary raise ' || sal_raise);
+
+    -- Commit the changes
+    COMMIT;
+
+    EXCEPTION
+        --When no data found
+        WHEN NO_DATA_FOUND THEN
+            DBMS_OUTPUT.PUT_LINE('No employees found in department ' || dep_id);
+        WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('An error occurred: ' || SQLERRM);
+        ROLLBACK;
+END emp_highest_sal;
+/
+
+--TO EXECUTE THE PROCEDURE
+SET SERVEROUTPUT ON;
+
+-- Execute for highest salary employee in department 10 with 5000 raise
+EXEC emp_highest_sal;

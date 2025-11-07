@@ -1,0 +1,14 @@
+DESC vw_olahammed
+---
+CREATE OR REPLACE TRIGGER io_update
+INSTEAD OF UPDATE ON vw_olahammed
+FOR EACH ROW
+BEGIN
+    UPDATE trainer SET full_name = :New.full_name
+    WHERE full_name = :Old.full_name;
+    UPDATE subjects SET subject_name =:New.subject_name
+    WHERE subject_name = :Old.subject_name;
+END;
+/
+--UPDATE THE view
+UPDATE vw_olahammed SET full_name = 'Tony Start' WHERE subject_name = 'Java'; 

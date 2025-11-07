@@ -1,0 +1,12 @@
+SET SERVEROUTPUT ON;
+CREATE OR REPLACE TYPE object_type AS OBJECT(
+    obj_id NUMBER,
+    obj_name VARCHAR2(10)
+);
+/
+CREATE OR REPLACE TYPE my_nt IS TABLE OF object_type;
+/
+CREATE TABLE base_table (
+    tab_id NUMBER,
+    tab_ele my_nt
+) NESTED TABLE tab_ele STORE AS store_tab_1;

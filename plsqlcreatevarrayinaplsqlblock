@@ -1,0 +1,15 @@
+SET SERVEROUTPUT ON;
+DECLARE
+    TYPE inBlock_vry IS VARRAY (5) OF NUMBER;
+    -- vry_obj inBlock_vry := inBlock_vry(null, null, null, null, null); -- allocating the variables this mannaer would be too large and unreadable if the size limit is soo large. instead leave it empty
+    vry_obj inBlock_vry := inBlock_vry();
+BEGIN
+    -- vry_obj.EXTEND(5); --Ensure this value you're assigning in the parentheses matches what you assigned in limit and now if you want the allocation to be dynamic it has to be inside the loop block without parameters
+    FOR i in 1..vry_obj.LIMIT
+    vry_obj.EXTEND; -- Ensure to not insert parameters in the parentheses and ensure it's done before insertion of data into the collection else there'll be error.
+    LOOP
+        vry_obj(i) := 10*i;
+        DBMS_OUTPUT.PUT_LINE(vry_obj (i) );
+    END LOOP;
+END;
+/

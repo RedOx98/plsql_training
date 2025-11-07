@@ -1,0 +1,21 @@
+SET SERVEROUTPUT ON;
+CREATE TABLE tut_77(
+    mul_tab NUMBER(5)
+);
+DECLARE
+    TYPE my_array IS TABLE OF NUMBER INDEX BY PLS_INTEGER;
+    col_var my_array;
+    tot_rec NUMBER;
+BEGIN
+    --POPULATE THE COLLECTION
+    FOR i in 1..10
+    LOOP
+        col_var(i) := 9 * i;
+    END LOOP;
+    FORALL idx in 1..10
+        INSERT into tut_77(mul_tab) VALUES (col_var(idx));
+
+    SELECT count(*) into tot_rec FROM tut_77;
+    DBMS_OUTPUT.PUT_LINE('Total records inserted are '|| tot_rec);
+END;
+/

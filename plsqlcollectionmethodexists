@@ -1,0 +1,17 @@
+SET SERVEROUTPUT ON;
+DECLARE
+    TYPE my_nested_table IS TABLE OF VARCHAR2 (20);
+    col_var_1 my_nested_table := my_nested_table('Superman','Batman','Ironman');
+BEGIN
+    IF col_var_1.EXISTS (1) THEN
+        DBMS_OUTPUT.PUT_LINE('Hey!, we found '|| col_var_1);
+    ELSIF
+        col_var_1.EXISTS (4) THEN
+            DBMS_OUTPUT.PUT_LINE('This INDEX is empty, inserting new data...');
+            col_var_1.EXTEND;
+            col_var_1(4):= 'Spiderman';
+            DBMS_OUTPUT.PUT_LINE('New data at INDEX 4'|| 'is' || col_var_1(4) );
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('Sorry, no data at this INDEX');
+    END IF;
+END;

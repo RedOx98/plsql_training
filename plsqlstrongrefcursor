@@ -1,0 +1,12 @@
+SET SERVEROUTPUT ON;
+DECLARE
+    TYPE my_refCur IS REF CURSOR RETURN employees%ROWTYPE;
+    cur_var my_refCur;
+    rec_var employees%ROWTYPE;
+BEGIN
+    OPEN cur_var FOR SELECT * FROM employees WHERE employee_id = 100;
+    FETCH cur_var INTO rec_var;
+    CLOSE cur_var;
+DBMS_OUTPUT.PUT_LINE('Employee '|| rec_var.first_name||'has salary'|| rec_var.salary);
+END;
+/

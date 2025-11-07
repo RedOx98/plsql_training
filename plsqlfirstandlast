@@ -1,0 +1,11 @@
+SET SERVEROUTPUT ON;
+DECLARE
+    TYPE nt_tab IS TABLE OF NUMBER;
+    col_var nt_tab := nt_tab(1,2,3,4,5,6,7,8,9,10);
+BEGIN
+    col_var.DELETE(1);
+    DBMS_OUTPUT.PUT_LINE('First column after DELETE is '|| col_var.FIRST);
+    DBMS_OUTPUT.PUT_LINE('First index of the nested variable is '|| col_var.FIRST);
+    col_var.TRIM;
+    DBMS_OUTPUT.PUT_LINE('Last index of the nested variable is '|| col_var.LAST);
+END;

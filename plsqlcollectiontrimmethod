@@ -1,0 +1,16 @@
+--Trim is overloaded procedure using which you can remove one or more elements from the end of the collection.
+SET SERVEROUTPUT ON;
+
+--Method 1: Trim without any parameter.
+DECLARE
+    TYPE my_nested_table IS TABLE OF NUMBER;
+    nt_obj my_nested_table := my_nested_table(1, 2, 3, 4, 5);
+BEGIN
+    nt_obj.TRIM; -- with paramter would be nt_obj.TRIM(3);
+    DBMS_OUTPUT.PUT_LINE('After Trim procedure call.');
+    FOR i in 1..nt_obj.COUNT
+    LOOP
+        DBMS_OUTPUT.PUT_LINE('Data at index 1 is '||nt_obj(1));
+    END LOOP;
+END;
+/

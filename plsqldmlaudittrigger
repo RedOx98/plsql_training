@@ -1,0 +1,32 @@
+CREATE TABLE sh_audit (
+    new_name VARCHAR(30),
+    old_name VARCHAR(30),
+    user_name VARCHAR(30);
+    entry_date VARCHAR(30);
+    operation VARCHAR(30);
+);
+----
+
+/
+CREATE OR REPLACE TRIGGER superheroes_audit
+BEFORE INSERT OR DELETE OR UPDATE ON superheroes
+FOR EACH ROW
+ENABLE
+DECLARE
+    v_user varchar(20);
+    v_date varchar(30);
+BEGIN
+    SELECT user, TO_CHAR(sysdate, 'DD/MON/YYYY HH24:MI:SS') into v_user, v_date FROM dual;
+    IF INSERTING THEN
+        INSERT INTO sh_audit(new_name, old_name, user_name, entry_date, operation) VALUES (:New.sh_name, NULL, v_user, v_date, 'Insert');
+    ELSIF DELETING THEN
+        INSERT INTO sh_audit(new_name, old_name, user_name, entry_date, operation) VALUES (NULL, :Old.sh_name, v_user, v_date, 'Delete');
+    ELSIF UPDATING THEN
+        INSERT INTO sh_audit(new_name, old_name, user_name, entry_date, operation) VALUES (:New.sh_name, :Old.sh_name, v_user, v_date, 'Update');
+    END IF;
+END;
+/
+SELECT * FROM sh_audit;
+INSERT INTO superheroes VALUES ('Superman');
+UPDATE superheroes SET='Batman' where sh_name = 'Superman';
+DELETE FROM superheroes WHERE sh_name = 'Ironman';

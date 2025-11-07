@@ -1,0 +1,22 @@
+---There is a memory overhead issue with bulk collect clause because when we fetch or retrieve a large number of records using bulk collect clause, our program starts consuming a lot of memory in order to be fast and efficient. That degrades the performance of the database. This means that our query may be performing well but our database may not. we can't have a well optimized query by compromising the performance our entire database. this problem of memory exhaustion can easily be overcome if we control and constraint the amount of data fetched using the bulk collect.
+SET SERVEROUTPUT ON;
+DECLARE
+    ddl_qry VARCHAR2(150);
+
+BEGIN
+    ddl_qry := 'ALTER TABLE tut_83 ADD tut_date DATE';
+    EXECUTE IMMEDIATE ddl_qry;
+END;
+/
+/*
+ALTER TABLE tut_83 ADD tut_date DATE;
+DROP TABLE tut_83
+*/
+
+DECLARE
+    ddl_qry VARCHAR2(150);
+
+BEGIN
+    ddl_qry := 'DROP TABLE tut_83';
+    EXECUTE IMMEDIATE ddl_qry;
+END;

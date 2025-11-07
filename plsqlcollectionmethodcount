@@ -1,0 +1,19 @@
+SET SERVEROUTPUT ON;
+DECLARE
+    TYPE my_nested_table IS TABLE OF NUMBER;
+    var_nt my_nested_table := my_nested_table(9,18,27,36,45,54,63,72,81,90);
+
+BEGIN
+    IF var_nt.COUNT>=10 THEN
+        DBMS_OUTPUT.PUT_LINE('You have inserted '|| var_nt.COUNT|| ' elements');
+        DBMS_OUTPUT.PUT_LINE('Are you sure you want to insert more?');
+
+END;
+/
+-- OR
+BEGIN
+    FOR i IN 1..var_nt.COUNT
+        LOOP
+            DBMS_OUTPUT.PUT_LINE('Value stored at index '|| i|| ' is' || var_nt);
+        END LOOP;
+END;

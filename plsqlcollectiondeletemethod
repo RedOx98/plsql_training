@@ -1,0 +1,26 @@
+SET SERVEROUTPUT ON;
+DECLARE
+    TYPE my_nested_table IS TABLE OF NUMBER;
+    var_nt my_nested_table := my_nested_table(2,4,6,8,10,12,14,16,18,20);
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('value at index [5] before DELETE is '|| var_nt(5));
+    var_nt.DELETE(5);
+    IF var_nt.EXISTS(5) THEN
+        DBMS_OUTPUT.PUT_LINE('value at index [5] after DELETE is '|| var_nt(5));
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('Date is deleted.');
+    END IF;
+END;
+/
+DECLARE
+    TYPE my_nested_table IS TABLE OF NUMBER;
+    var_nt my_nested_table := my_nested_table(2,4,6,8,10,12,14,16,18,20);
+BEGIN
+    var_nt.DELETE(2,6);
+    FOR i in 1..var_nt.LAST 
+    LOOP
+        IF var_nt.EXISTS(i) THEN
+            DBMS_OUTPUT.PUT_LINE('Value at index '['||']' is '|| var_nt(i));
+        END IF;
+    END LOOP;
+END;
